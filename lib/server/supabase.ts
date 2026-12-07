@@ -3,16 +3,18 @@ import {NextRequest,NextResponse} from 'next/server';
 import {ZodError} from 'zod';
 const COOKIE='growth_access'; const REFRESH='growth_refresh';
 export class ApiError extends Error {constructor(message:string,public status=400){super(message)}}
-export function configured(){return Boolean(process.env.SUPABASE_URL&&process.env.SUPABASE_ANON_KEY)}
+// Keep the private Site's D1 conversation and delivery flows active until their
+// Supabase equivalents are migrated and verified together with quotes.
+export function configured(){return process.env.GROWTH_DATA_BACKEND==='supabase'&&Boolean(process.env.SUPABASE_URL&&(process.env.SUPABASE_PUBLISHABLE_KEY||process.env.SUPABASE_ANON_KEY))}
 function config(){
   if(!configured()) throw new ApiError('Supabase ainda não configurado neste ambiente.',503);
   const url=process.env.SUPABASE_URL!;
   if(!/^https:\/\/[a-z0-9.-]+\/?$/.test(url)) throw new ApiError('SUPABASE_URL inválida.',503);
-  return {url:url.replace(/\/$/,''),key:process.env.SUPABASE_ANON_KEY!};
+  return {url:url.replace(/\/$/,''),key:(process.env.SUPABASE_PUBLISHABLE_KEY||process.env.SUPABASE_ANON_KEY)!};
 }
 export async function supabase(path:string,opts:{method?:string,token?:string,body?:unknown,prefer?:string}={}){
   const {url,key}=config();
-  const response=await fetch(`${url}${path}`,{method:opts.method||'GET',headers:{apikey:key,Authorization:`Bearer ${opts.token||key}`,'Content-Type':'application/json',...(opts.prefer?{Prefer:opts.prefer}:{})},body:opts.body===undefined?undefined:JSON.stringify(opts.body),cache:'no-store'});
+  const response=await fetch(`${url}${path}`,{method:opts.method||'GET',headers:{apikey:key,...(opts.token?{Authorization:`Bearer ${opts.token}`}:{}),'Content-Type':'application/json',...(opts.prefer?{Prefer:opts.prefer}:{})},body:opts.body===undefined?undefined:JSON.stringify(opts.body),cache:'no-store'});
   const raw=await response.text(); let data:unknown;
   try{data=raw?JSON.parse(raw):null}catch{data=raw}
   if(!response.ok){const err=data as {message?:string,error_description?:string,details?:string};throw new ApiError(err?.error_description||err?.message||'Falha ao consultar os dados.',response.status)}

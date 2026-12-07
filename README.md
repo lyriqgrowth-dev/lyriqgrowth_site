@@ -14,7 +14,9 @@ npm run dev
 
 Abra `http://localhost:5173` (confira a porta exibida no terminal). Sem Supabase, catálogo, planos, busca, Advisor e simulação são navegáveis; cadastro, envio de orçamento e portal mostram indisponibilidade real, sem simular persistência.
 
-Para ativar os fluxos de dados, configure `SUPABASE_URL` e `SUPABASE_ANON_KEY` **no ambiente do servidor**, execute `sql/001_platform.sql` e em seguida `sql/002_catalog_seed.sql` no projeto Supabase de testes. Configure em Supabase Auth o URL do site e o redirecionamento `/redefinir-senha`. Crie o primeiro administrador manualmente por uma conexão privilegiada após criar a conta: `UPDATE public.profiles SET role='admin' WHERE user_id='<UUID-DA-CONTA>';`. Mantenha esta ação sob controle operacional e auditoria. Jamais coloque service role ou senhas no repositório ou em variáveis `NEXT_PUBLIC_*`.
+Para preparar o banco, configure `SUPABASE_URL` e `SUPABASE_PUBLISHABLE_KEY` **no ambiente do servidor**, execute `sql/001_platform.sql` e depois `sql/002_catalog_seed.sql` no projeto Supabase de testes. Configure em Supabase Auth a URL do site e o redirecionamento `/redefinir-senha`. Crie o primeiro administrador manualmente por uma conexão privilegiada após criar a conta: `UPDATE public.profiles SET role='admin' WHERE user_id='<UUID-DA-CONTA>';`. Mantenha esta ação sob controle operacional e auditoria. Jamais coloque secret key, service role ou senhas no repositório ou em variáveis `NEXT_PUBLIC_*`.
+
+O Site privado usa D1 para pedidos, conversas e entregas. Somente ative `GROWTH_DATA_BACKEND=supabase` depois de migrar e testar o fluxo completo, pois o chat e as entregas ainda dependem do D1. As duas variáveis de conexão, sozinhas, não alteram o backend ativo.
 
 Reimporte a planilha se ela mudar:
 
