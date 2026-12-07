@@ -1,8 +1,65 @@
 'use client';
 import {useMemo,useState} from 'react';
 import Link from '@/components/native-link';
-import {currency,divisions,sourceCatalog} from '../../lib/shared/catalog';
-const purposes:Record<string,string[]>={'Presença digital':['Web','SEO','Branding'],'Aumentar vendas':['Commerce','Ads','SEO'],'Automatizar processos':['AI','Software','Data'],'Aplicativo ou sistema':['Apps','Software','Security'],'Redes sociais':['Social','Content','Studio'],'Marca e design':['Branding','Design','Studio']};
-export default function Advisor(){const [segment,setSegment]=useState('');const [purpose,setPurpose]=useState('Presença digital');const [challenge,setChallenge]=useState('');const [budget,setBudget]=useState('');const [presence,setPresence]=useState('');const [deadline,setDeadline]=useState('');const [technology,setTechnology]=useState('');const [ready,setReady]=useState(false);
-const selected=useMemo(()=>{const cats=purposes[purpose]||divisions;const ceiling=budget?Number(budget)*100:Infinity;return sourceCatalog.filter(s=>s.availability==='available'&&cats.includes(s.category)&&s.price_cents!==null&&s.price_cents<=ceiling).slice(0,9)},[budget,purpose]);
-return <div className="advisor-layout"><form className="auth-card" onSubmit={e=>{e.preventDefault();setReady(true)}}><h2>Conte sobre o negócio</h2><div className="field-grid"><label>Tipo de negócio<input required value={segment} onChange={e=>setSegment(e.target.value)} placeholder="Ex.: restaurante, escola, criador"/></label><label>Objetivo<select value={purpose} onChange={e=>setPurpose(e.target.value)}>{Object.keys(purposes).map(x=><option key={x}>{x}</option>)}</select></label><label className="span-2">Principal dificuldade<textarea required value={challenge} onChange={e=>setChallenge(e.target.value)}/></label><label>Orçamento disponível em R$<input type="number" min="0" value={budget} onChange={e=>setBudget(e.target.value)}/></label><label>Presença digital atual<input value={presence} onChange={e=>setPresence(e.target.value)} placeholder="Site, redes ou nenhuma"/></label><label>Prazo desejado<input value={deadline} onChange={e=>setDeadline(e.target.value)}/></label><label>Necessidades tecnológicas<input value={technology} onChange={e=>setTechnology(e.target.value)}/></label></div><button className="button primary">Ver recomendações</button></form>{ready&&<section className="advisor-results" aria-live="polite"><h2>Possíveis caminhos para {segment}</h2><p>Com base no objetivo “{purpose}”, estes serviços disponíveis têm preço inicial dentro do orçamento informado. A seleção e o escopo exigem análise comercial.</p>{selected.length?<div className="catalog-grid">{selected.map(s=><article className="catalog-item" key={s.code}><small>{s.code} · Growth {s.category}</small><h2>{s.name}</h2><p>{currency(s.price_cents)} / {s.billing_unit}</p><Link href={`/servicos/${s.code}`} className="text-link">Ver serviço</Link></article>)}</div>:<p className="empty">Nenhum serviço disponível corresponde ao teto informado. Envie seu contexto para uma avaliação humana; nenhuma condição especial é prometida automaticamente.</p>}<div className="actions"><Link href="/orcamento" className="button primary">Montar orçamento</Link><Link href="/contato" className="button outline">Falar com a equipe</Link></div><p className="minor-note">Growth Advisor usa regras locais; não há modelo de IA conectado neste ambiente.</p></section>}</div>}
+import {currency,sourceCatalog} from '../../lib/shared/catalog';
+
+const goals=[
+  {label:'Criar presença digital',categories:['Web','Branding','SEO']},
+  {label:'Vender mais',categories:['Commerce','Ads','SEO']},
+  {label:'Cuidar das redes sociais',categories:['Social','Content','Studio']},
+  {label:'Criar uma identidade visual',categories:['Branding','Design','Studio']},
+  {label:'Automatizar processos',categories:['AI','Software','Data']},
+  {label:'Desenvolver um app ou sistema',categories:['Apps','Software','Security']},
+];
+const intentTerms:Record<string,string[]>={
+  'Criar presença digital':['site institucional','site para','landing page','cardápio digital','portfólio','logotipo'],
+  'Vender mais':['loja virtual','e-commerce','captura de leads','landing page','gestão instagram'],
+  'Cuidar das redes sociais':['gestão instagram','planejamento mensal','calendário editorial','carrossel','vídeo'],
+  'Criar uma identidade visual':['identidade completa','logotipo profissional','manual de marca','branding','embalagem'],
+  'Automatizar processos':['automação','sistema','integração','dashboard'],
+  'Desenvolver um app ou sistema':['aplicativo','sistema','dashboard','plataforma'],
+};
+const normalize=(value:string)=>value.toLocaleLowerCase('pt-BR').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+
+export default function Advisor(){
+  const [goal,setGoal]=useState('');
+  const [segment,setSegment]=useState('');
+  const [budget,setBudget]=useState('');
+  const [deadline,setDeadline]=useState('');
+  const [challenge,setChallenge]=useState('');
+  const [result,setResult]=useState(false);
+  const [picked,setPicked]=useState<string[]>([]);
+  const chosen=goals.find(g=>g.label===goal);
+  const recommended=useMemo(()=>{
+    if(!chosen)return [];
+    const ceiling=budget.trim()!==''?Math.round(Number(budget)*100):null;
+    const tokens=normalize(segment+' '+challenge).split(/[^a-z0-9]+/).filter(x=>x.length>=5);
+    const score=(s:typeof sourceCatalog[number])=>{
+      const name=normalize(s.name),category=s.category_code||s.category;
+      const intent=(intentTerms[goal]||[]).map(normalize);
+      return intent.reduce((sum,term,index)=>sum+(name.includes(term)?14-index:0),0)
+        +tokens.reduce((sum,token)=>sum+(name.includes(token)||name.includes(token.slice(0,-1))?12:0),0)
+        +(ceiling!==null&&s.price_cents!==null&&s.price_cents<=ceiling?3:0)
+        +(category===chosen.categories[0]?2:0);
+    };
+    const available=sourceCatalog.filter(s=>s.availability==='available'&&chosen.categories.includes(s.category_code||s.category));
+    const sorted=[...available].sort((a,b)=>score(b)-score(a)||(a.price_cents??Infinity)-(b.price_cents??Infinity));
+    const selected:typeof sorted=[];
+    for(const category of chosen.categories){selected.push(...sorted.filter(s=>(s.category_code||s.category)===category).slice(0,category===chosen.categories[0]?4:2))}
+    return selected.sort((a,b)=>score(b)-score(a)).slice(0,6);
+  },[chosen,budget,segment,challenge,goal]);
+  function toggle(code:string){setPicked(current=>current.includes(code)?current.filter(x=>x!==code):[...current,code])}
+  const query=new URLSearchParams({servicos:picked.join(','),objetivo:goal,segmento:segment,orcamento:budget});
+  return <div className="advisor-shell">
+    <div className="advisor-intro"><span className="advisor-orbit" aria-hidden="true">G<span>×</span></span><div><p className="eyebrow">GROWTH ADVISOR / GUIA INTERATIVO</p><h2>Vamos encontrar seu<br/><em>ponto de partida.</em></h2><p>Escolha um objetivo e conte um pouco sobre o projeto. As sugestões vêm da tabela de serviços da Lyriq Growth.</p></div></div>
+    <form className="advisor-form" onSubmit={e=>{e.preventDefault();setPicked([]);setResult(true);setTimeout(()=>document.getElementById('advisor-result')?.scrollIntoView({behavior:'smooth',block:'start'}),0)}}>
+      <fieldset><legend><span>01</span> Qual é o foco agora?</legend><div className="advisor-choice-grid">{goals.map(g=><label key={g.label} className={'advisor-choice'+(goal===g.label?' selected':'')}><input type="radio" name="goal" required value={g.label} checked={goal===g.label} onChange={()=>{setGoal(g.label);setResult(false)}}/><span>{g.label}</span><b aria-hidden="true">↗</b></label>)}</div></fieldset>
+      <fieldset><legend><span>02</span> Conte o contexto</legend><div className="field-grid"><label>Seu tipo de negócio<input required value={segment} onChange={e=>setSegment(e.target.value)} placeholder="Ex.: restaurante, loja, startup" maxLength={100}/></label><label>Orçamento disponível (R$)<input type="number" min="0" step="1" value={budget} onChange={e=>setBudget(e.target.value)} placeholder="Opcional"/></label><label className="span-2">O que você quer resolver?<textarea required value={challenge} onChange={e=>setChallenge(e.target.value)} placeholder="Descreva a dificuldade ou o resultado esperado" maxLength={1000}/></label><label>Prazo desejado<input value={deadline} onChange={e=>setDeadline(e.target.value)} placeholder="Ex.: em três meses" maxLength={100}/></label></div></fieldset>
+      <div className="advisor-form-end"><p>O Advisor usa regras do catálogo, sem IA externa conectada. Valores e condições finais exigem proposta comercial.</p><button className="button primary" type="submit">Ver caminhos possíveis <span aria-hidden="true">↗</span></button></div>
+    </form>
+    {result&&chosen&&<section id="advisor-result" className="advisor-result" aria-live="polite"><div className="advisor-result-heading"><div><p className="eyebrow">RESULTADO / {segment.toUpperCase()}</p><h2>{recommended.length?'Uma seleção para':'Vamos conversar sobre'} <em>{goal.toLowerCase()}.</em></h2><p>{recommended.length?'Encontramos opções disponíveis nas divisões ':'Consultamos as divisões '}{chosen.categories.map(c=>'Growth '+c).join(', ')}. {budget?'Seu orçamento informado é '+currency(Math.round(Number(budget)*100))+'; ele será considerado na análise, sem prometer desconto.':'Você pode informar o orçamento na próxima etapa.'} {deadline&&'Prazo desejado: '+deadline+'.'}</p></div><button className="text-button" type="button" onClick={()=>{setResult(false);document.querySelector('.advisor-form')?.scrollIntoView({behavior:'smooth'})}}>Editar respostas</button></div>
+      {recommended.length?<div className="advisor-recommendations">{recommended.map(s=><article key={s.code} className="advisor-service"><div className="advisor-service-top"><small>{s.code} · GROWTH {s.category_code||s.category}</small><span>{s.price_cents===null?'Sob consulta':'A partir de '+currency(s.price_cents)+' / '+s.billing_unit}</span></div><h3>{s.name}</h3><p>{s.summary||'Escopo definido conforme a necessidade do projeto.'}</p><div className="advisor-service-bottom"><Link href={'/servicos/'+s.code} className="text-link">Conhecer serviço ↗</Link><label><input type="checkbox" checked={picked.includes(s.code)} onChange={()=>toggle(s.code)}/> Incluir na seleção</label></div></article>)}</div>:<div className="empty">Ainda não há serviços disponíveis nessa área. A divisão está planejada; descreva o projeto para receber uma avaliação humana, sem promessa de prazo ou preço.</div>}
+      <div className="advisor-next"><div><strong>{picked.length?picked.length+' '+(picked.length===1?'serviço selecionado':'serviços selecionados'):recommended.length?'Selecione os serviços que fazem sentido':'O próximo passo é uma análise humana'}</strong><p>{recommended.length?'O orçamento guarda os itens escolhidos e permite ajustar quantidades e escopo.':'Conte os detalhes à equipe para avaliar a viabilidade antes de qualquer promessa comercial.'}</p></div>{picked.length?<Link href={'/orcamento?'+query.toString()} className="button primary">Continuar para orçamento ↗</Link>:<Link href={recommended.length?'/catalogo':'/contato'} className="button outline">{recommended.length?'Explorar catálogo completo ↗':'Falar com a equipe ↗'}</Link>}</div><p className="minor-note">Para projetos fora dessas opções, <Link href="/contato" className="text-link">fale com a equipe</Link>. Nenhum serviço ou condição é criado automaticamente.</p>
+    </section>}
+  </div>;
+}
