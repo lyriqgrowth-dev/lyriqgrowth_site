@@ -1,0 +1,106 @@
+[
+  {
+    "code": "social-essential",
+    "name": "Social Essential",
+    "setup_cents": 0,
+    "monthly_cents": 69700,
+    "scope": "1 rede; 8 posts; 8 stories; relatório",
+    "availability": "available"
+  },
+  {
+    "code": "social-pro",
+    "name": "Social Pro",
+    "setup_cents": 0,
+    "monthly_cents": 129700,
+    "scope": "2 redes; 12 posts; 16 stories; 2 vídeos",
+    "availability": "available"
+  },
+  {
+    "code": "social-business",
+    "name": "Social Business",
+    "setup_cents": 0,
+    "monthly_cents": 249700,
+    "scope": "3 redes; 20 posts; 30 stories; 6 vídeos",
+    "availability": "available"
+  },
+  {
+    "code": "social-max",
+    "name": "Social Max",
+    "setup_cents": 0,
+    "monthly_cents": 499700,
+    "scope": "5 redes; 30 posts; 60 stories; 12 vídeos",
+    "availability": "available"
+  },
+  {
+    "code": "care-basic",
+    "name": "Care Basic",
+    "setup_cents": 0,
+    "monthly_cents": 14900,
+    "scope": "Backups; monitoramento; 1h de alterações",
+    "availability": "available"
+  },
+  {
+    "code": "care-pro",
+    "name": "Care Pro",
+    "setup_cents": 0,
+    "monthly_cents": 39700,
+    "scope": "Atualizações; backups; 3h de alterações",
+    "availability": "available"
+  },
+  {
+    "code": "care-business",
+    "name": "Care Business",
+    "setup_cents": 0,
+    "monthly_cents": 79700,
+    "scope": "Suporte prioritário; 6h técnicas",
+    "availability": "available"
+  },
+  {
+    "code": "care-max",
+    "name": "Care Max",
+    "setup_cents": 0,
+    "monthly_cents": 199700,
+    "scope": "Monitoramento avançado; 15h técnicas",
+    "availability": "available"
+  },
+  {
+    "code": "growth-start",
+    "name": "Growth Start",
+    "setup_cents": 199700,
+    "monthly_cents": 0,
+    "scope": "Logo; landing page; redes; Google; 5 artes",
+    "availability": "available"
+  },
+  {
+    "code": "growth-launch",
+    "name": "Growth Launch",
+    "setup_cents": 499700,
+    "monthly_cents": 0,
+    "scope": "Identidade; site; 10 artes; SEO inicial",
+    "availability": "available"
+  },
+  {
+    "code": "growth-business",
+    "name": "Growth Business",
+    "setup_cents": 249700,
+    "monthly_cents": 299700,
+    "scope": "2 redes; Meta Ads; manutenção; SEO",
+    "availability": "available"
+  },
+  {
+    "code": "growth-scale",
+    "name": "Growth Scale",
+    "setup_cents": 499700,
+    "monthly_cents": 599700,
+    "scope": "3 redes; anúncios; SEO; automações",
+    "availability": "available"
+  },
+  {
+    "code": "growth-enterprise",
+    "name": "Growth Enterprise",
+    "setup_cents": null,
+    "monthly_cents": 1499700,
+    "scope": "Escopo personalizado; implantação sob orçamento",
+    "availability": "available"
+  }
+]

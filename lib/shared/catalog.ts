@@ -1,0 +1,10 @@
+import catalog from '../../data/catalog.json';
+import plans from '../../data/plans.json';
+export type CatalogService = {code:string;category:string;category_code?:string;name:string;price_cents:number|null;billing_unit:string;phase:string;availability:string;summary:string|null;details:string|null;deliverables:string[];requirements:string[];estimated_days:number|null;complements:string[];options:string[]};
+export type CatalogPlan = (typeof plans)[number];
+export const sourceCatalog:CatalogService[] = catalog;
+export const sourcePlans = plans;
+export const divisions = ['Web','Commerce','Apps','Software','AI','Social','Ads','Branding','Design','Studio','SEO','Content','Cloud','Security','Data','Esports','Consulting'];
+export const currency = (cents: number | null) => cents === null ? 'Sob consulta' : new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0}).format(cents/100);
+export const availabilityLabel = (value:string) => ({available:'Disponível para orçamento',consultation:'Sob consulta',planned:'Planejado',unavailable:'Indisponível'}[value]||value);
+export const isMonthly = (unit:string) => unit === 'mês';

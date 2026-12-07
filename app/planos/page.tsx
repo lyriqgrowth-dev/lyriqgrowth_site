@@ -1,0 +1,7 @@
+import type {Metadata} from 'next';
+import Link from 'next/link';
+import {plans} from '../../lib/server/data';
+import {currency} from '../../lib/shared/catalog';
+export const dynamic='force-dynamic';
+export const metadata:Metadata={title:'Planos e pacotes'};
+export default async function Plans(){const items=await plans();return <main className="section wrap page-main"><p className="eyebrow">PLANOS / PACOTES</p><h1>Continuidade para<br/><em>cada estágio.</em></h1><p className="page-lead">Os 13 planos abaixo vêm da tabela comercial. Implantação, limites e entregáveis serão confirmados na proposta. Não há cobrança automática neste ambiente.</p>{['Social','Care','Growth'].map(group=><section key={group} className="plan-group"><h2>{group==='Care'?'Growth Care':group==='Social'?'Growth Social':'Pacotes Growth'}</h2><div className="plan-grid">{items.filter(i=>i.name.startsWith(group)).map(item=><article key={item.code} className="plan-card"><p className="eyebrow">{group.toUpperCase()}</p><h3>{item.name}</h3><p>{item.scope}</p><div className="plan-price">{item.monthly_cents?currency(item.monthly_cents):currency(item.setup_cents)}<small>{item.monthly_cents?'/mês':'/projeto'}</small></div>{item.monthly_cents&&<p className="minor-note">Implantação: {currency(item.setup_cents)}</p>}<Link href={`/orcamento?plano=${encodeURIComponent(item.code)}`} className="button outline">Solicitar proposta</Link></article>)}</div></section>)}</main>}

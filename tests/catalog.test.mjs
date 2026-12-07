@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {simulate} from '../lib/shared/pricing.ts';
+const read=name=>JSON.parse(readFileSync(new URL(`../data/${name}`,import.meta.url),'utf8'));
+const services=read('catalog.json'), plans=read('plans.json');
+test('importação integral e IDs únicos',()=>{assert.equal(services.length,273);assert.equal(new Set(services.map(s=>s.code)).size,273);assert.equal(new Set(services.map(s=>s.category)).size,17);assert.equal(plans.length,13);assert.equal(services.filter(s=>s.phase==='Lançamento').length,96)});
+test('preços têm centavos inteiros e planos preservam dados',()=>{assert.ok(services.every(s=>s.price_cents===null||Number.isSafeInteger(s.price_cents)));assert.equal(services.find(s=>s.code==='LG-001').price_cents,19700);assert.equal(plans.find(p=>p.name==='Social Essential').monthly_cents,69700)});
+test('simulação separa implantação e mensalidade',()=>{const data=simulate([{code:'A',quantity:2},{code:'B',quantity:3}],[{code:'A',price_cents:19700,billing_unit:'projeto',availability:'available'},{code:'B',price_cents:14900,billing_unit:'mês',availability:'available'}]);assert.equal(data.one_time_cents,39400);assert.equal(data.monthly_cents,44700);assert.equal(data.has_consultation,false)});
+test('planejado entra sob consulta sem estimativa falsa',()=>{const data=simulate([{code:'A',quantity:1}],[{code:'A',price_cents:10000,billing_unit:'projeto',availability:'planned'}]);assert.equal(data.one_time_cents,0);assert.equal(data.has_consultation,true)});
+test('rejeita duplicação, quantidade inválida e indisponíveis',()=>{const list=[{code:'A',price_cents:10000,billing_unit:'projeto',availability:'available'}];assert.throws(()=>simulate([{code:'A',quantity:1},{code:'A',quantity:1}],list));assert.throws(()=>simulate([{code:'A',quantity:0}],list));assert.throws(()=>simulate([{code:'B',quantity:1}],list));});

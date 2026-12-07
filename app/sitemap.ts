@@ -1,0 +1,2 @@
+import type {MetadataRoute} from 'next';import {sourceCatalog} from '../lib/shared/catalog';import {segments} from '../lib/shared/segments';
+export default function sitemap():MetadataRoute.Sitemap{const base=process.env.NEXT_PUBLIC_SITE_URL||'http://localhost:5173';return ['','catalogo','planos','portfolio','sobre','ajuda','contato','termos','privacidade','contratacao',...sourceCatalog.map(x=>`servicos/${x.code}`),...Object.keys(segments).map(x=>`segmentos/${x}`)].map(x=>({url:`${base.replace(/\/$/,'')}/${x}`,changeFrequency:'weekly',priority:x===''?1:.5}))}

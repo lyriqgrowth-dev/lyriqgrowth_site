@@ -1,0 +1,1 @@
+'use client';export default function LogoutButton(){return <button className="text-button logout" onClick={async()=>{await fetch('/api/auth/logout',{method:'POST'});location.assign('/')}}>Sair da conta</button>}

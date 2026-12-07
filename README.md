@@ -1,0 +1,49 @@
+# Lyriq Growth Platform 2027
+
+Código de desenvolvimento da plataforma comercial Lyriq Growth. **Não publicado em produção.** Visual em grafite, preto e prata; catálogo oficial importado da planilha fornecida.
+
+## Executar
+
+Requisitos: Node.js 22.13+ e npm. Para operações persistentes, um projeto Supabase de testes (PostgreSQL/Auth) sob controle da Lyriq Growth.
+
+```bash
+npm ci
+cp .env.example .env.local
+npm run dev
+```
+
+Abra `http://localhost:5173` (confira a porta exibida no terminal). Sem Supabase, catálogo, planos, busca, Advisor e simulação são navegáveis; cadastro, envio de orçamento e portal mostram indisponibilidade real, sem simular persistência.
+
+Para ativar os fluxos de dados, configure `SUPABASE_URL` e `SUPABASE_ANON_KEY` **no ambiente do servidor**, execute `sql/001_platform.sql` e em seguida `sql/002_catalog_seed.sql` no projeto Supabase de testes. Configure em Supabase Auth o URL do site e o redirecionamento `/redefinir-senha`. Crie o primeiro administrador manualmente por uma conexão privilegiada após criar a conta: `UPDATE public.profiles SET role='admin' WHERE user_id='<UUID-DA-CONTA>';`. Mantenha esta ação sob controle operacional e auditoria. Jamais coloque service role ou senhas no repositório ou em variáveis `NEXT_PUBLIC_*`.
+
+Reimporte a planilha se ela mudar:
+
+```bash
+python3 -m pip install openpyxl
+python3 scripts/import_catalog.py data/Lyriq_Growth_Tabela_2027.xlsx
+```
+
+A importação espera os 273 serviços e 13 planos do arquivo recebido; o seed é idempotente e **não sobrescreve** preços editados depois no banco. A planilha é uma proposta comercial a validar antes de publicação pública.
+
+## Verificação local
+
+```bash
+npx tsc --noEmit
+node --test tests/*.test.mjs
+npm run build
+```
+
+## Estrutura
+
+- `app/`: páginas, formulários, portal, painel e rotas HTTP.
+- `data/`: cópia da planilha oficial, JSON derivado e condições comerciais.
+- `sql/`: migrations Supabase/PostgreSQL versionadas. A 001 cria schema, políticas RLS e funções de negócio; a 002 importa catálogo e planos.
+- `lib/server/`: comunicação com Supabase usando sessão do usuário; sem chave service role.
+- `lib/shared/`: tipos, apresentação do catálogo e simulação.
+- `docs/`: API, segurança, auditoria e pendências.
+
+## Hospedagem
+
+O projeto usa React/TypeScript com Next APIs executadas por Vinext/Cloudflare Workers no starter local. Para hospedar, crie um ambiente de testes, configure variáveis de ambiente no provedor, aplique migrations em banco de testes, configure Auth/callbacks e execute os testes de ponta a ponta. Configure `NEXT_PUBLIC_SITE_URL` com a URL exata do ambiente. Não reutilize banco nem credenciais de produção em homologação. A publicação de produção requer validação de preços, escopos, termos, identidade e fluxos transacionais.
+
+Este pacote é um **avanço funcional progressivo**, não uma plataforma integralmente pronta para receber clientes: as dependências externas e módulos operacionais restantes estão em `docs/PENDENCIAS.md`.
