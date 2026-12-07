@@ -1,0 +1,33 @@
+/* Shared visual language: typography and separators carry structure. */
+.page-main{padding-top:105px}
+.page-main>.eyebrow{margin-bottom:20px}
+.page-main>.page-lead{line-height:1.7}
+.button{min-height:50px}
+button,a,summary,input,select,textarea{touch-action:manipulation}
+label,.filters label{font-size:.875rem}
+.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px;background:none;border:0}
+.catalog-item{min-height:214px;padding:24px 0;background:transparent;border-top:1px solid #304332}
+.catalog-item:hover{background:transparent}
+.catalog-item h2{margin:17px 0 8px}
+.catalog-item .catalog-bottom{align-items:end}
+.catalog-item .catalog-bottom a{white-space:nowrap;text-decoration:underline;text-underline-offset:4px}
+.catalog-top small,.catalog-top span{font-size:.73rem}
+.plan-grid{gap:24px 38px}
+.plan-card{border:0;border-top:1px solid #36503a;background:transparent;padding:25px 0;min-height:280px}
+.plan-card:hover{background:transparent}
+.plan-card h3{font-size:1.7rem}
+.advisor-form{border:0;border-top:1px solid #4f6f50;background:transparent;padding:35px 0}
+.advisor-choice-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.advisor-choice{min-height:70px;padding:15px 4px;border:0;border-bottom:1px solid #3d5942;background:transparent;align-items:center}
+.advisor-choice:hover,.advisor-choice.selected{background:transparent;border-color:#9fe66b;color:#b4fa65}
+.advisor-recommendations{gap:0 32px;background:none;border:0}
+.advisor-service{min-height:210px;padding:22px 0;background:transparent;border-top:1px solid #354d39}
+.advisor-service h3{margin:17px 0 8px}
+.advisor-next{margin-top:34px}
+@media(max-width:760px){
+  .page-main{padding-top:72px}
+  .catalog-grid,.advisor-recommendations{grid-template-columns:1fr}
+  .catalog-item{min-height:190px}
+  .advisor-choice-grid{grid-template-columns:1fr}
+  .advisor-form{padding:25px 0}
+}
