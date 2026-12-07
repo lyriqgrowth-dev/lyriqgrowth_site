@@ -1,5 +1,5 @@
 'use client';
-import Link from 'next/link';
+import Link from '@/components/native-link';
 import {useEffect,useMemo,useState} from 'react';
 import {availabilityLabel,currency,divisions,sourceCatalog} from '../../lib/shared/catalog';
 type Item=typeof sourceCatalog[number];

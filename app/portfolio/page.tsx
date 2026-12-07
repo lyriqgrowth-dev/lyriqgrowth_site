@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/native-link';
 export const metadata={title:'Portfólio'};
 const concepts=[{name:'Velora',type:'Website',file:'concept-1.jpg'},{name:'Aurion',type:'Aplicativo',file:'concept-2.jpg'},{name:'Nexa',type:'Sistema',file:'concept-3.jpg'},{name:'Forma',type:'Design',file:'concept-4.jpg'}];
 export default function Portfolio(){return <main className="section wrap page-main"><p className="eyebrow">PORTFÓLIO</p><h1>Explorações visuais,<br/><em>com transparência.</em></h1><p className="page-lead">Os exemplos abaixo são conceitos criados para demonstrar direções visuais. São empresas fictícias e não representam clientes, contratos ou resultados reais.</p><div className="portfolio-grid">{concepts.map(c=><article key={c.name}><img src={`/${c.file}`} alt={`Estudo conceitual ${c.name}`}/><div><small>CONCEITO / EMPRESA FICTÍCIA · {c.type.toUpperCase()}</small><h2>{c.name}</h2></div></article>)}</div><div className="empty">Projetos comerciais serão incluídos apenas com autorização de divulgação.</div><Link className="button primary" href="/orcamento">Conversar sobre um projeto</Link></main>}

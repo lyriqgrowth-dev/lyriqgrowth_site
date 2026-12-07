@@ -1,6 +1,6 @@
 'use client';
 import {useMemo,useState} from 'react';
-import Link from 'next/link';
+import Link from '@/components/native-link';
 import {currency,divisions,sourceCatalog} from '../../lib/shared/catalog';
 const purposes:Record<string,string[]>={'Presença digital':['Web','SEO','Branding'],'Aumentar vendas':['Commerce','Ads','SEO'],'Automatizar processos':['AI','Software','Data'],'Aplicativo ou sistema':['Apps','Software','Security'],'Redes sociais':['Social','Content','Studio'],'Marca e design':['Branding','Design','Studio']};
 export default function Advisor(){const [segment,setSegment]=useState('');const [purpose,setPurpose]=useState('Presença digital');const [challenge,setChallenge]=useState('');const [budget,setBudget]=useState('');const [presence,setPresence]=useState('');const [deadline,setDeadline]=useState('');const [technology,setTechnology]=useState('');const [ready,setReady]=useState(false);

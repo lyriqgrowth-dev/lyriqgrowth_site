@@ -1,2 +1,2 @@
-import Link from 'next/link';export const metadata={title:'Contato'};
+import Link from '@/components/native-link';export const metadata={title:'Contato'};
 export default function Contact(){return <main className="section wrap page-main"><p className="eyebrow">CONTATO</p><h1>Uma boa conversa<br/><em>começa aqui.</em></h1><p className="page-lead">Para pedir um orçamento, use o simulador e acompanhe a proposta na sua conta. Para outras dúvidas, escreva para a equipe.</p><div className="actions"><Link className="button primary" href="/orcamento">Solicitar orçamento</Link><a className="button outline" href="mailto:lyriqgrowth@gmail.com">lyriqgrowth@gmail.com</a></div></main>}

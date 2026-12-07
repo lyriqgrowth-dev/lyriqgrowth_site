@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/native-link';
 import {notFound} from 'next/navigation';
 import {catalog} from '../../../lib/server/data';
 import {availabilityLabel,currency} from '../../../lib/shared/catalog';

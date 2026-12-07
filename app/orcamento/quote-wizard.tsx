@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useMemo,useState} from 'react';
-import Link from 'next/link';
+import Link from '@/components/native-link';
 import {useSearchParams} from 'next/navigation';
 import {currency,divisions,sourceCatalog,sourcePlans} from '../../lib/shared/catalog';
 import {simulate} from '../../lib/shared/pricing';

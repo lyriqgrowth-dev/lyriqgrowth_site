@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/native-link';
 import {env} from 'cloudflare:workers';
 import {getChatGPTUser,chatGPTSignInPath} from '../chatgpt-auth';
 import {configured,requireUser,supabase} from '../../lib/server/supabase';

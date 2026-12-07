@@ -1,5 +1,5 @@
 import type {Metadata} from 'next';
-import Link from 'next/link';
+import Link from '@/components/native-link';
 import {plans} from '../../lib/server/data';
 import {currency} from '../../lib/shared/catalog';
 export const dynamic='force-dynamic';

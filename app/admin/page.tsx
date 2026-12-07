@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from '@/components/native-link';
 import {requireAdmin} from '../../lib/server/supabase';
 import AdminConsole from './admin-console';
 export const dynamic='force-dynamic';export const metadata={title:'Growth Admin'};
