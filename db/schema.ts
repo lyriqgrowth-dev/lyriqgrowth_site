@@ -1,4 +1,7 @@
-// Intentionally empty by default.
-// Add Drizzle tables here when the site actually needs a database.
-// See examples/d1/db/schema.ts for an opt-in example.
-export {};
+import {sqliteTable,text,integer,index,uniqueIndex} from 'drizzle-orm/sqlite-core';
+export const growthQuotes=sqliteTable('growth_quotes',{
+ id:text('id').primaryKey(),userId:text('user_id').notNull(),contactName:text('contact_name').notNull(),contactEmail:text('contact_email').notNull(),company:text('company'),phone:text('phone'),segment:text('segment'),objectives:text('objectives').notNull(),description:text('description').notNull(),functionality:text('functionality'),visualReferences:text('visual_references'),deadline:text('deadline'),budgetCents:integer('budget_cents'),maintenance:integer('maintenance',{mode:'boolean'}).notNull().default(false),hosting:integer('hosting',{mode:'boolean'}).notNull().default(false),specialConditions:text('special_conditions'),status:text('status').notNull().default('new'),oneTimeCents:integer('one_time_cents').notNull().default(0),monthlyCents:integer('monthly_cents').notNull().default(0),hasConsultation:integer('has_consultation',{mode:'boolean'}).notNull().default(false),createdAt:text('created_at').notNull()
+},t=>[index('growth_quotes_user_created_idx').on(t.userId,t.createdAt)]);
+export const growthQuoteItems=sqliteTable('growth_quote_items',{
+ id:text('id').primaryKey(),quoteId:text('quote_id').notNull().references(()=>growthQuotes.id,{onDelete:'cascade'}),serviceCode:text('service_code').notNull(),serviceName:text('service_name').notNull(),billingUnit:text('billing_unit').notNull(),unitPriceCents:integer('unit_price_cents'),quantity:integer('quantity').notNull(),totalCents:integer('total_cents')
+},t=>[uniqueIndex('growth_quote_items_unique_idx').on(t.quoteId,t.serviceCode)]);

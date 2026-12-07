@@ -47,3 +47,7 @@ npm run build
 O projeto usa React/TypeScript com Next APIs executadas por Vinext/Cloudflare Workers no starter local. Para hospedar, crie um ambiente de testes, configure variáveis de ambiente no provedor, aplique migrations em banco de testes, configure Auth/callbacks e execute os testes de ponta a ponta. Configure `NEXT_PUBLIC_SITE_URL` com a URL exata do ambiente. Não reutilize banco nem credenciais de produção em homologação. A publicação de produção requer validação de preços, escopos, termos, identidade e fluxos transacionais.
 
 Este pacote é um **avanço funcional progressivo**, não uma plataforma integralmente pronta para receber clientes: as dependências externas e módulos operacionais restantes estão em `docs/PENDENCIAS.md`.
+
+## Site privado de teste
+
+A versão hospedada no ChatGPT Sites usa a autenticação do próprio Site e um banco D1 provisionado pela plataforma para registrar orçamentos de teste de verdade, vinculados ao ID do visitante. `drizzle/0000_short_the_hand.sql` cria as tabelas de pedidos e itens. A versão futura com Supabase/PostgreSQL permanece separada; sua ativação substitui este backend de teste quando houver configuração e testes.
