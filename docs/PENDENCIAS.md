@@ -29,3 +29,11 @@ A planilha não inclui limites/entregáveis detalhados por plano, nem descriçõ
 5. Cobrança nasce da proposta/contrato aprovado; o pagamento só muda para confirmado após evento válido do provedor ou ação administrativa auditada. Nenhuma tela deve sugerir checkout operacional antes da integração e teste do provedor.
 
 Prioridade seguinte: configurar uma conta real de especialista e validar diálogo, arquivo e aprovação entre dois usuários; depois criar cobranças vinculadas a propostas aprovadas e integrar um provedor autorizado. O Lyriq Core só pode ser usado após inspeção de seus endpoints reais.
+
+## Supabase de homologação — 07/12/2026
+
+- Projeto `pdqjpjhqizpfveymcfyv`: migrations 001–004 aplicadas; 273 serviços, 13 planos, 17 categorias e 62 políticas verificadas no SQL Editor. Três novas tabelas de colaboração têm RLS habilitado.
+- Cópia privada: `https://lyriq-growth-supabase-homologacao.rogerioweymar.chatgpt.site` com `GROWTH_DATA_BACKEND=supabase`. API hospedada confirmou catálogo do banco (LG-001), 13 planos e resposta 401 para orçamentos sem login.
+- Site privado original permanece em D1; API hospedada confirmou catálogo da planilha e storage ativo. Os pedidos D1 não são migrados automaticamente entre identidades ChatGPT e Supabase Auth.
+- Auth Site URL aponta para a homologação e o redirecionamento de recuperação foi permitido. Falta cadastro real confirmado, promoção controlada da conta administrativa, testes de orçamento, mensagens, upload, aprovação e isolamento entre contas. Sem esses testes, não ativar Supabase no site original.
+- A senha do PostgreSQL foi compartilhada na conversa e precisa ser trocada pelo proprietário; não foi armazenada no código, no GitHub nem no ambiente do Site. A chave publicável está configurada como variável secreta do Site por higiene operacional.

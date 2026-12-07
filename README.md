@@ -53,3 +53,5 @@ Este pacote é um **avanço funcional progressivo**, não uma plataforma integra
 ## Site privado de teste
 
 A versão hospedada no ChatGPT Sites usa a autenticação do próprio Site e um banco D1 provisionado pela plataforma para registrar orçamentos de teste de verdade, vinculados ao ID do visitante. `drizzle/0000_short_the_hand.sql` cria as tabelas de pedidos e itens. A versão futura com Supabase/PostgreSQL permanece separada; sua ativação substitui este backend de teste quando houver configuração e testes.
+
+Uma cópia privada para homologação usa o Supabase: `https://lyriq-growth-supabase-homologacao.rogerioweymar.chatgpt.site`. Ela é independente do Site acima. O estado das migrations, verificações e pendências está em `docs/PENDENCIAS.md`.
