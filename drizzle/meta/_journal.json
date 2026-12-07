@@ -8,6 +8,20 @@
       "when": 1796607887531,
       "tag": "0000_short_the_hand",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1796611728217,
+      "tag": "0001_many_loners",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1796611891700,
+      "tag": "0002_nifty_shape",
+      "breakpoints": true
     }
   ]
 }

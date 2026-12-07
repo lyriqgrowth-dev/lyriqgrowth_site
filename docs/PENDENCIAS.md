@@ -9,8 +9,8 @@
 | Workspace | No Site privado, mostra pedidos reais do usuário no D1; estrutura Supabase para propostas/projetos | Propostas, comentários, arquivos, aprovações, finanças e notificações |
 | Growth Admin | Leitura de dados, métricas parciais, alterações de preços/planos/etapas e CSV | CRM editável, gestão operacional, contabilidade e faturamento abrangentes |
 | Advisor | Guia interativo por objetivo, segmento, dificuldade e orçamento; recomenda somente serviços disponíveis do catálogo e transfere seleção ao simulador | Melhorar curadoria comercial e considerar IA no backend somente após provedor configurado, limites e avaliação |
-| Conversa cliente–especialista | Ainda não implementada; não há chat real nem especialistas cadastrados | Vincular conversas a orçamento/projeto, atribuir especialista, guardar mensagens por organização, permissões, estados de leitura e notificações |
-| Entregas no portal | Estrutura de projetos e etapas, sem troca de arquivos privada | Anexos em bucket privado, versões, comentários, solicitação de revisão e aceite auditado |
+| Conversa cliente–especialista | No Site privado/D1, mensagens persistentes por pedido com isolamento por usuário, atribuição manual e respostas pelo painel `/especialista`; atualização a cada 15 segundos | Configurar `GROWTH_SPECIALIST_USER_IDS`, testar com contas diferentes, adicionar leitura/notificações e portar ao Supabase com RLS para produção |
+| Entregas no portal | No Site privado/D1, especialista atribuído envia PDF, imagem, texto ou ZIP até 10 MB ao R2 privado; cliente baixa e aprova ou pede revisão, com estado persistido | Teste hospedado com duas contas, versões formais, comentário obrigatório na revisão, portar ao Supabase/RLS para produção |
 | Lyriq Core | Nenhum endpoint presumido | Inspecionar documentação real, criar adaptadores e testar |
 | Pagamentos/assinaturas | Somente schema de preparação | Provedor autorizado/Core, credenciais, webhooks assinados, idempotência e reconciliação |
 | E-mail/WhatsApp | Ausentes | Provedor e preferências de notificação |
@@ -23,9 +23,9 @@ A planilha não inclui limites/entregáveis detalhados por plano, nem descriçõ
 ## Próximo fluxo comercial pedido pelo proprietário
 
 1. Cliente monta e registra orçamento, sem pagamento automático.
-2. Administração atribui um especialista real, que responde em conversa vinculada ao pedido. Mensagens, alterações e anexos ficam no histórico e isolados por cliente/organização.
+2. Especialista autorizado assume o pedido em `/especialista` e responde na conversa vinculada ao orçamento. Mensagens ficam persistidas e isoladas por pedido.
 3. Proposta aprovada e contrato formal criam o projeto; a equipe publica entregáveis privados com versão e pedido de aprovação.
 4. Cliente comenta, aprova ou pede revisão no mesmo portal.
 5. Cobrança nasce da proposta/contrato aprovado; o pagamento só muda para confirmado após evento válido do provedor ou ação administrativa auditada. Nenhuma tela deve sugerir checkout operacional antes da integração e teste do provedor.
 
-Prioridade seguinte: implementar conversa persistente e atribuição de especialista; depois entregas e aprovações; por fim cobrança e integração autorizada de pagamentos. O Lyriq Core só pode ser usado após inspeção de seus endpoints reais.
+Prioridade seguinte: configurar uma conta real de especialista e validar diálogo, arquivo e aprovação entre dois usuários; depois criar cobranças vinculadas a propostas aprovadas e integrar um provedor autorizado. O Lyriq Core só pode ser usado após inspeção de seus endpoints reais.
