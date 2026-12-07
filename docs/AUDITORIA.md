@@ -2,7 +2,7 @@
 
 O site anterior disponível era um HTML único (`growth-original/lyriq-growth-site.html`, fora deste pacote), com imagens embutidas e cerca de 2 MB. O outro arquivo local era uma vitrine de catálogo reduzido. O código do domínio em produção não estava conectado ao workspace; este projeto é um **novo código-base de desenvolvimento**, não uma alteração aplicada ao domínio existente.
 
-A interface anterior não possuía persistência comercial, autenticação, isolamento de clientes ou proposta versionada. O formulário anterior abria composição de e-mail e não gerava número rastreável. A nova arquitetura separa páginas públicas, API server-side, regras de negócio no PostgreSQL e RLS. Conceitos visuais legados são reaproveitados e identificados claramente como fictícios; não são apresentados como clientes. A marca e o estilo foram mantidos na direção preto/grafite/prata. Nenhuma funcionalidade do domínio existente foi removida ou publicada.
+A interface anterior não possuía persistência comercial, autenticação, isolamento de clientes ou proposta versionada. O formulário anterior abria composição de e-mail e não gerava número rastreável. A nova arquitetura separa páginas públicas, API server-side, regras de negócio no PostgreSQL e RLS. Conceitos visuais legados são reaproveitados e identificados claramente como fictícios; não são apresentados como clientes. A marca e o estilo foram mantidos na direção preto/verde. Nenhuma funcionalidade do domínio existente foi removida ou publicada.
 
 ## Fonte dos dados
 

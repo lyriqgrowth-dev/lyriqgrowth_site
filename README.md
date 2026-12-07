@@ -1,6 +1,6 @@
 # Lyriq Growth Platform 2027
 
-Código de desenvolvimento da plataforma comercial Lyriq Growth. **Não publicado em produção.** Visual em grafite, preto e prata; catálogo oficial importado da planilha fornecida.
+Código de desenvolvimento da plataforma comercial Lyriq Growth. **Não publicado em produção.** Visual em preto e verde da identidade original; catálogo oficial importado da planilha fornecida.
 
 ## Executar
 
