@@ -9,8 +9,8 @@
 | Workspace | No Site privado, mostra pedidos reais do usuário no D1; estrutura Supabase para propostas/projetos | Propostas, comentários, arquivos, aprovações, finanças e notificações |
 | Growth Admin | Leitura de dados, métricas parciais, alterações de preços/planos/etapas e CSV | CRM editável, gestão operacional, contabilidade e faturamento abrangentes |
 | Advisor | Guia interativo por objetivo, segmento, dificuldade e orçamento; recomenda somente serviços disponíveis do catálogo e transfere seleção ao simulador | Melhorar curadoria comercial e considerar IA no backend somente após provedor configurado, limites e avaliação |
-| Conversa cliente–especialista | No Site privado/D1, mensagens persistentes por pedido com isolamento por usuário, atribuição manual e respostas pelo painel `/especialista`; atualização a cada 15 segundos | Configurar `GROWTH_SPECIALIST_USER_IDS`, testar com contas diferentes, adicionar leitura/notificações e portar ao Supabase com RLS para produção |
-| Entregas no portal | No Site privado/D1, especialista atribuído envia PDF, imagem, texto ou ZIP até 10 MB ao R2 privado; cliente baixa e aprova ou pede revisão, com estado persistido | Teste hospedado com duas contas, versões formais, comentário obrigatório na revisão, portar ao Supabase/RLS para produção |
+| Conversa cliente–especialista | D1 ativo no Site; caminho Supabase Auth/PostgreSQL com RLS preparado na migration 003 | Testar cadastro, especialista admin e cliente em contas distintas antes de mudar o backend; adicionar leitura/notificações |
+| Entregas no portal | R2 privado e metadados no D1 ativo; caminho PostgreSQL/RLS preparado na migration 003 | Testar upload/download/aprovação em duas contas, versões formais e comentário obrigatório na revisão |
 | Lyriq Core | Nenhum endpoint presumido | Inspecionar documentação real, criar adaptadores e testar |
 | Pagamentos/assinaturas | Somente schema de preparação | Provedor autorizado/Core, credenciais, webhooks assinados, idempotência e reconciliação |
 | E-mail/WhatsApp | Ausentes | Provedor e preferências de notificação |

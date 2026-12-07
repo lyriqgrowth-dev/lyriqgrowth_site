@@ -8,14 +8,14 @@ import {ApiError,configured,mutationGuard,requireUser,resultError,supabase} from
 export const runtime='edge';
 const schema=z.object({contact_name:z.string().min(2).max(100),contact_email:z.string().email().max(200),company:z.string().max(120).optional(),phone:z.string().max(35).optional(),segment:z.string().max(100).optional(),objectives:z.array(z.string().max(80)).max(12).optional(),description:z.string().min(15).max(5000),functionality:z.string().max(2000).optional(),visual_references:z.string().max(1000).optional(),deadline:z.string().max(80).optional(),budget_cents:z.number().int().min(0).max(1e10).nullable().optional(),maintenance:z.boolean().optional(),hosting:z.boolean().optional(),special_conditions:z.string().max(1000).optional(),plan_code:z.string().max(80).optional(),items:z.array(z.object({code:z.string().regex(/^LG-\d{3}$/),quantity:z.number().int().min(1).max(1000)})).max(40)});
 export async function GET(){try{
- if(configured()){const {token}=await requireUser();return NextResponse.json({items:await supabase('/rest/v1/quotes?select=id,company,description,status,one_time_cents,monthly_cents,has_consultation,created_at,quote_items(service_code,service_name_snapshot,billing_unit_snapshot,quantity,unit_price_cents,total_cents)&order=created_at.desc&limit=100',{token})})}
+ if(configured()){const {token}=await requireUser();return NextResponse.json({items:await supabase('/rest/v1/quotes?select=id,company,description,status,one_time_cents,monthly_cents,has_consultation,created_at,quote_items(service_code,plan_code,service_name_snapshot,billing_unit_snapshot,quantity,unit_price_cents,total_cents)&order=created_at.desc&limit=100',{token})})}
  const user=await getChatGPTUser();if(!user)throw new ApiError('Entre com sua conta ChatGPT para acompanhar pedidos.',401);const db=env.DB;if(!db)throw new ApiError('Banco de testes indisponível.',503);
  const rows=await db.prepare('SELECT id, company, description, status, one_time_cents, monthly_cents, has_consultation, created_at FROM growth_quotes WHERE user_id=? ORDER BY created_at DESC LIMIT 100').bind(user.userId).all();
  return NextResponse.json({items:rows.results});
  }catch(e){return resultError(e)}}
 export async function POST(req:NextRequest){try{
  mutationGuard(req);const data=schema.parse(await req.json());
- if(configured()){if(!data.items.length)throw new ApiError('Selecione um serviço para enviar com o banco principal.');const {token}=await requireUser();const id=await supabase('/rest/v1/rpc/submit_growth_quote',{method:'POST',token,body:{payload:data}});return NextResponse.json({id},{status:201})}
+ if(configured()){const {token}=await requireUser();const id=await supabase('/rest/v1/rpc/submit_growth_quote',{method:'POST',token,body:{payload:data}});return NextResponse.json({id},{status:201})}
  const user=await getChatGPTUser();if(!user)throw new ApiError('Entre com sua conta ChatGPT antes de enviar.',401);const db=env.DB;if(!db)throw new ApiError('Banco de testes indisponível.',503);
  const recent=await db.prepare("SELECT COUNT(*) AS total FROM growth_quotes WHERE user_id=? AND created_at>?").bind(user.userId,new Date(Date.now()-3600000).toISOString()).first<{total:number}>();
  if((recent?.total||0)>=10)throw new ApiError('Limite de 10 pedidos por hora. Tente novamente depois.',429);
